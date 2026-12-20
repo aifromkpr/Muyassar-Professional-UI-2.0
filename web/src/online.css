@@ -1,0 +1,76 @@
+/* ---------------------------------------------------------------------------
+   Muyassar online layer — sign-in surface only.
+   Matches the approved brand: forest #10251F, lime #C9EF83.
+   --------------------------------------------------------------------------- */
+body.booting main,
+body.booting header,
+body.booting #command { visibility: hidden; }
+
+#auth[hidden] { display: none; }
+#auth {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center;
+  padding: 20px;
+  background: radial-gradient(120% 90% at 20% 0%, #17463a 0%, #10251f 55%, #0b1a16 100%);
+  overflow-y: auto;
+  font-family: inherit;
+}
+.authShell { width: 100%; max-width: 420px; }
+.authCard {
+  background: #fbfaf5;
+  border-radius: 22px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.authBrand { display: flex; align-items: center; gap: 12px; }
+.authBrand svg { width: 42px; height: 42px; flex: none; }
+.authBrand b { display: block; font-size: 19px; letter-spacing: .2px; color: #10251f; }
+.authBrand small { color: #5d6b64; font-size: 12.5px; }
+.authCard h1 { font-size: 22px; margin: 2px 0 0; color: #10251f; }
+.authSub { margin: 0; color: #55635c; font-size: 13.5px; line-height: 1.5; }
+.authField {
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: 12.5px; font-weight: 700; color: #2c3b34;
+  text-transform: uppercase; letter-spacing: .6px;
+}
+.authField input {
+  font: inherit; font-size: 18px; font-weight: 600; letter-spacing: 1px;
+  padding: 13px 14px; border-radius: 13px;
+  border: 1.5px solid #d8d6cc; background: #fff; color: #10251f;
+}
+.authField input:focus { outline: none; border-color: #065d49; box-shadow: 0 0 0 3px rgba(6,93,73,.14); }
+#authCode { letter-spacing: 8px; text-align: center; font-size: 22px; }
+.authBtn {
+  font: inherit; font-size: 15.5px; font-weight: 800;
+  padding: 14px; border: 0; border-radius: 14px;
+  background: #10251f; color: #c9ef83; cursor: pointer;
+}
+.authBtn:active { transform: translateY(1px); }
+.authBtn:disabled { opacity: .6; cursor: progress; }
+.authLink {
+  font: inherit; font-size: 13px; color: #065d49; background: none;
+  border: 0; padding: 6px; cursor: pointer; text-decoration: underline;
+}
+.authHint {
+  margin: 0; padding: 10px 12px; border-radius: 11px;
+  background: #eef7e2; color: #234a1f; font-size: 13px;
+  border: 1px solid #d5e9bd;
+}
+.authHint b { letter-spacing: 2px; }
+.authErr { margin: 0; color: #a1231b; font-size: 13px; min-height: 1em; }
+.authFine { margin: 0; color: #7d8983; font-size: 11.5px; line-height: 1.5; }
+.okLive { color: #0a6b46; }
+#net.live { border-color: #b7e08a; background: #f2f9e6; }
+#net.live span { color: #245c1c; }
+
+/* Signed-in role indicator replaces the demo role switcher. */
+.roleTag {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 13px; border-radius: 999px;
+  background: #eef7e2; color: #245c1c; border: 1px solid #cfe6ae;
+  font-size: 13px; white-space: nowrap;
+}
+.roleTag svg { width: 15px; height: 15px; }
+.roleTag b { font-weight: 800; }
+.roleTag span { color: #5d7a4a; font-size: 11.5px; letter-spacing: .3px; }

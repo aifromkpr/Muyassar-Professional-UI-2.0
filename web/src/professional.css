@@ -1,0 +1,123 @@
+/* Muyassar Professional UI 2.0 — additive visual layer.
+   Loaded last by build.py. No booking, pricing, auth, or database logic lives here. */
+:root {
+  color-scheme: light;
+  --mu-forest: #142b35;
+  --mu-green: #16865f;
+  --mu-lime: #c9ef83;
+  --mu-paper: #f7f9f7;
+  --mu-line: #e4ebe6;
+  --mu-shadow: 0 14px 38px rgba(20,43,53,.10);
+}
+body {
+  --ink: #142b35;
+  --deep: #142b35;
+  --green: #16865f;
+  --mint: #eaf6ee;
+  --line: #e4ebe6;
+  --shadow: 0 8px 26px rgba(20,43,53,.08);
+  background: var(--mu-paper);
+  color: var(--mu-forest);
+  -webkit-font-smoothing: antialiased;
+}
+button { transition: background .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(22,134,95,.28);
+  outline-offset: 2px;
+}
+header {
+  border-bottom-color: rgba(20,43,53,.08);
+  box-shadow: 0 2px 12px rgba(20,43,53,.035);
+}
+.brand { color: var(--mu-forest); }
+.brand svg { filter: drop-shadow(0 3px 5px rgba(6,93,73,.16)); }
+.panel {
+  border: 1px solid rgba(20,43,53,.055);
+  border-radius: 26px;
+  box-shadow: var(--mu-shadow);
+}
+.panel h1, .panel h2, .panel h3 { color: var(--mu-forest); }
+.places { border-color: var(--mu-line); border-radius: 18px; }
+.place { min-height: 68px; }
+.place:hover { background: #f7fbf8; }
+.vehicle {
+  border-radius: 17px;
+  border-color: var(--mu-line);
+  min-height: 112px;
+}
+.vehicle:hover { border-color: #9ccdb2; box-shadow: 0 7px 18px rgba(20,43,53,.07); }
+.vehicle.selected { background: #edf8f0; border-color: var(--mu-green); }
+.fare { border-radius: 17px; background: #fbfdfb; border-color: var(--mu-line); }
+.primary {
+  background: var(--mu-forest);
+  border-radius: 16px;
+  box-shadow: 0 7px 16px rgba(20,43,53,.13);
+}
+.primary:hover { background: #1d414d; box-shadow: 0 9px 20px rgba(20,43,53,.18); }
+.secondary { border-radius: 16px; }
+.badge { border-radius: 999px; }
+.hint { border-radius: 16px; background: #eff8ee; }
+.box, .tile { border-color: var(--mu-line); border-radius: 17px; }
+.switch, .stats, .tools > div, .tools > button {
+  border: 1px solid rgba(20,43,53,.06);
+  box-shadow: 0 8px 24px rgba(20,43,53,.10);
+}
+.map { background: #e9eee8; }
+.mapname { border: 1px solid rgba(20,43,53,.06); }
+.toast { border-radius: 14px; background: var(--mu-forest); box-shadow: 0 10px 30px rgba(20,43,53,.22); }
+dialog { border: 1px solid rgba(20,43,53,.08); border-radius: 26px; }
+.authCard { box-shadow: 0 24px 80px rgba(0,0,0,.24); }
+@media (max-width: 850px) {
+  .panel { border-radius: 24px 24px 0 0; box-shadow: 0 -5px 24px rgba(20,43,53,.045); }
+  .primary, .secondary { min-height: 54px; }
+  .vehicle { min-height: 104px; }
+}
+/* Dispatch workspace */
+#command {
+  --pine: #142b35;
+  --ink: #172c35;
+  --accent: #16865f;
+  background: #f5f7f5;
+  color: #172c35;
+  letter-spacing: -.15px;
+}
+#command .rail {
+  background: linear-gradient(165deg, #183943 0%, #142b35 62%, #10242d 100%);
+}
+#command .opLogo { color: white; }
+#command .rail button { border-radius: 13px; }
+#command .rail button.current {
+  color: #143a32;
+  background: #c9ef83;
+  box-shadow: 0 5px 16px rgba(0,0,0,.10);
+}
+#command .opHeader {
+  box-shadow: 0 2px 14px rgba(20,43,53,.045);
+  border-bottom: 1px solid #e9eeeb;
+}
+#command .opHeader h1 { color: #142b35; }
+#command .opCard, #command .opMap, #command .dispatchPanel, #command .opPaper {
+  border: 1px solid #e7ede9;
+  border-radius: 20px;
+  box-shadow: 0 7px 24px rgba(20,43,53,.055);
+}
+#command .opCard { transition: transform .18s ease, box-shadow .18s ease; }
+#command .opCard:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(20,43,53,.10); }
+#command .opMap { overflow: hidden; }
+#command .dispatchPanel { gap: 16px; }
+#command .dispatchRow { border-radius: 12px; padding-inline: 7px; }
+#command .dispatchRow:hover { background: #f6faf7; }
+#command .attention { border: 1px solid #f5dfb8; background: linear-gradient(145deg,#fff4df,#fff9ef); }
+#command .assign { border-radius: 10px; background: #16865f; }
+#command .assign:hover { background: #116d4d; }
+#command .opState, #command .badge { border-radius: 999px; }
+#command .opPaper .input { border-radius: 12px; }
+#command .opHeader .opAvatar img { box-shadow: 0 0 0 3px #eaf5ee; }
+#command button:focus-visible, #command input:focus-visible, #command select:focus-visible {
+  outline: 3px solid rgba(22,134,95,.28);
+  outline-offset: 2px;
+}
+@media (max-width: 870px) {
+  #command .opMap, #command .dispatchPanel, #command .opPaper { border-radius: 17px; }
+  #command .opContent { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+}

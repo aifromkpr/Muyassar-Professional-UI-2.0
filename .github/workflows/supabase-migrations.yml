@@ -1,0 +1,49 @@
+name: Supabase migrations
+
+# Manual by default. Run once with Apply=false to inspect the plan, then run
+# again with Apply=true only after the migration history has been checked.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply the pending migrations after reviewing the dry run
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-migrations
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Supabase CLI v3
+        uses: supabase/setup-cli@v3
+        with:
+          version: ^3
+
+      - name: Link Supabase project
+        run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Show migration status
+        run: supabase migration list --remote
+
+      - name: Preview pending migrations
+        run: supabase db push --dry-run --skip-vault --remote
+
+      - name: Apply pending migrations
+        if: inputs.apply
+        run: supabase db push --yes --skip-vault --remote

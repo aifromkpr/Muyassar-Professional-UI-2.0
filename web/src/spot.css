@@ -1,0 +1,126 @@
+.spotTile {
+  position: relative;
+  border-radius: 21px;
+  isolation: isolate;
+  background: linear-gradient(155deg, #d9f8ec 4%, #e7efe2 48%, #f9e5c6 100%);
+  color: #075b49;
+  padding: 16px;
+  box-shadow: 0 4px 16px #134c3910;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.spotTile .spotCap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-right: 26px;
+}
+.spotCap svg {
+  width: 17px;
+  height: 17px;
+  fill: #0fb58b;
+  color: #0aa57d;
+}
+.spotTile button.icon {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  border: 0;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  background: #ffffffde;
+  color: #16382d;
+  padding: 7px;
+}
+.spotRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  min-height: 106px;
+}
+.spotCopy {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+}
+.spotCopy > div {
+  font:
+    clamp(21px, 5.4vw, 25px)/1.14 Georgia,
+    serif;
+  letter-spacing: -0.4px;
+  text-align: start;
+}
+.spotCopy p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-line;
+  text-align: start;
+  color: #145a4c;
+}
+.spotRow img {
+  width: 44%;
+  height: auto;
+  margin: -4px -6px -9px 0;
+}
+.spotRow img.spotPhoto {
+  border-radius: 16px;
+  margin: 6px 0 0;
+  width: 40%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.spotTools,
+.spotFlags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.spotFlags label {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.spotFlags input {
+  width: 17px;
+  height: 17px;
+  accent-color: #00624b;
+  margin: 0;
+}
+#spotLook {
+  width: 100%;
+  min-width: 0;
+}
+#spotInfo {
+  font-size: 12px;
+}
+#spotPublish:disabled {
+  opacity: 0.45;
+}
+#spotBody {
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid #dce5e0;
+  border-radius: 12px;
+  width: 100%;
+}
+#spotTitle {
+  width: 100%;
+  min-width: 0;
+}
+#modal:has(#spotLook){padding:18px;max-height:94dvh}
+#modal:has(#spotLook)>.stack{gap:10px}
+.spotTools button.secondary{width:auto;flex:1;min-width:130px;padding:10px;font-size:14px}
+.spotTools .text{font-size:13px}
+#spotPublish{flex-shrink:0}

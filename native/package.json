@@ -1,0 +1,23 @@
+{
+  "name": "muyassar-native",
+  "private": true,
+  "version": "1.6.0",
+  "type": "module",
+  "description": "Muyassar Android shell — wraps the shipped web app in Capacitor",
+  "scripts": {
+    "www": "node prepare.mjs",
+    "android:add": "node prepare.mjs && npx cap add android && node patch-manifest.mjs",
+    "sync": "node prepare.mjs && npx cap sync android",
+    "apk": "node prepare.mjs && npx cap sync android && node patch-manifest.mjs && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/geolocation": "^7.1.0",
+    "@capacitor/preferences": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0"
+  }
+}

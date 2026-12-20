@@ -1,0 +1,7 @@
+Muyassar 1.6.0
+built 2026-12-18
+
+shipping app   repo muyassar-app            Supabase nbauzubmobbnikqnkiql
+native         Capacitor shell, pk.muyassar.rides  (native/, .github/workflows/android.yml)
+surfaces       /  customers + riders      /admin  dispatch
+reference only repo google-ai-muyassar      Firebase / AI Studio  (not the shipping app)

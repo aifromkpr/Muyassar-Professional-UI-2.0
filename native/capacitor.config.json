@@ -1,0 +1,7 @@
+{
+  "appId": "pk.muyassar.rides",
+  "appName": "Muyassar",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false, "captureInput": true, "webContentsDebuggingEnabled": false }
+}

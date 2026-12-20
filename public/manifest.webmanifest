@@ -1,0 +1,20 @@
+{
+  "name": "Muyassar — Rides & Parcels",
+  "short_name": "Muyassar",
+  "description": "Bike, car and rickshaw rides and parcel delivery in Rahim Yar Khan.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10251f",
+  "theme_color": "#10251f",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["travel", "business"],
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
